@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -26,485 +26,177 @@ body {
   align-items: center;
 }
 
-/* =================================
-   BUBBLE
-================================= */
-
 .bubble {
-
   position: relative;
-
   width: 70px;
   height: 70px;
-
   border-radius: 50%;
-
   background: transparent;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   overflow: hidden;
-
   cursor: pointer;
-
   user-select: none;
-
   -webkit-app-region: no-drag;
-
-  box-shadow:
-    0 0 12px rgba(0,217,255,.45),
-    0 0 30px rgba(0,100,255,.20);
-
-  animation:
-    floating 3s ease-in-out infinite;
-
-  transition:
-    transform .25s ease,
-    box-shadow .25s ease;
-
+  box-shadow: 0 0 12px rgba(0,217,255,.45), 0 0 30px rgba(0,100,255,.20);
+  animation: floating 3s ease-in-out infinite;
+  transition: transform .25s ease, box-shadow .25s ease;
 }
-
-/* =================================
-   LOGO
-================================= */
 
 .bubble-logo {
-
   width: 100%;
   height: 100%;
-
   object-fit: contain;
-
   pointer-events: none;
-
   -webkit-app-region: no-drag;
-
-  filter:
-    drop-shadow(0 0 5px #00d9ff)
-    drop-shadow(0 0 12px #0066ff);
-
+  filter: drop-shadow(0 0 5px #00d9ff) drop-shadow(0 0 12px #0066ff);
 }
-
-/* =================================
-   FLOAT
-================================= */
 
 @keyframes floating {
-
-  0%,100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-4px);
-  }
-
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
-/* =================================
-   IDLE
-================================= */
-
 .idle .bubble-logo {
-
-  animation:
-    idleRobot 4s ease-in-out infinite;
-
+  animation: idleRobot 4s ease-in-out infinite;
 }
 
 @keyframes idleRobot {
-
-  0%,100% {
-    transform:
-      scale(1)
-      rotate(0deg);
-  }
-
-  50% {
-    transform:
-      scale(1.025)
-      rotate(1deg);
-  }
-
+  0%,100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.025) rotate(1deg); }
 }
 
-/* =================================
-   THINKING
-================================= */
-
 .thinking .bubble-logo {
-
-  animation:
-    thinkingRobot .7s ease-in-out infinite;
-
+  animation: thinkingRobot .7s ease-in-out infinite;
 }
 
 @keyframes thinkingRobot {
-
-  0%,100% {
-    transform:
-      translateY(0)
-      rotate(0deg);
-  }
-
-  25% {
-    transform:
-      translateY(-3px)
-      rotate(-4deg);
-  }
-
-  75% {
-    transform:
-      translateY(-3px)
-      rotate(4deg);
-  }
-
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-4deg); }
+  75% { transform: translateY(-3px) rotate(4deg); }
 }
 
-/* =================================
-   WORKING
-================================= */
-
 .working .bubble-logo {
-
-  animation:
-    workingRobot .45s ease-in-out infinite;
-
-  filter:
-    drop-shadow(0 0 8px #00ffff)
-    drop-shadow(0 0 20px #0066ff);
-
+  animation: workingRobot .45s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #00ffff) drop-shadow(0 0 20px #0066ff);
 }
 
 @keyframes workingRobot {
-
-  0%,100% {
-    transform:
-      translateY(0)
-      rotate(0deg)
-      scale(1);
-  }
-
-  25% {
-    transform:
-      translateY(-4px)
-      rotate(-4deg)
-      scale(1.03);
-  }
-
-  50% {
-    transform:
-      translateY(0)
-      rotate(0deg)
-      scale(1.05);
-  }
-
-  75% {
-    transform:
-      translateY(-4px)
-      rotate(4deg)
-      scale(1.03);
-  }
-
+  0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-4px) rotate(-4deg) scale(1.03); }
+  50% { transform: translateY(0) rotate(0deg) scale(1.05); }
+  75% { transform: translateY(-4px) rotate(4deg) scale(1.03); }
 }
 
-/* =================================
-   HAPPY
-================================= */
-
 .happy .bubble-logo {
-
-  animation:
-    happyRobot .55s ease-in-out infinite;
-
+  animation: happyRobot .55s ease-in-out infinite;
 }
 
 @keyframes happyRobot {
-
-  0%,100% {
-    transform:
-      translateY(0)
-      rotate(0deg)
-      scale(1);
-  }
-
-  25% {
-    transform:
-      translateY(-7px)
-      rotate(-6deg)
-      scale(1.05);
-  }
-
-  50% {
-    transform:
-      translateY(-10px)
-      rotate(0deg)
-      scale(1.08);
-  }
-
-  75% {
-    transform:
-      translateY(-7px)
-      rotate(6deg)
-      scale(1.05);
-  }
-
+  0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-7px) rotate(-6deg) scale(1.05); }
+  50% { transform: translateY(-10px) rotate(0deg) scale(1.08); }
+  75% { transform: translateY(-7px) rotate(6deg) scale(1.05); }
 }
 
-/* =================================
-   MOTIVATION
-================================= */
-
 .motivation .bubble-logo {
-
-  animation:
-    motivationRobot .7s ease-in-out infinite;
-
-  filter:
-    drop-shadow(0 0 10px #00ffff)
-    drop-shadow(0 0 25px #0066ff);
-
+  animation: motivationRobot .7s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px #00ffff) drop-shadow(0 0 25px #0066ff);
 }
 
 @keyframes motivationRobot {
-
-  0%,100% {
-    transform:
-      translateY(0)
-      scale(1);
-  }
-
-  25% {
-    transform:
-      translateY(-6px)
-      rotate(-5deg)
-      scale(1.04);
-  }
-
-  50% {
-    transform:
-      translateY(-11px)
-      rotate(0deg)
-      scale(1.08);
-  }
-
-  75% {
-    transform:
-      translateY(-6px)
-      rotate(5deg)
-      scale(1.04);
-  }
-
+  0%,100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-6px) rotate(-5deg) scale(1.04); }
+  50% { transform: translateY(-11px) rotate(0deg) scale(1.08); }
+  75% { transform: translateY(-6px) rotate(5deg) scale(1.04); }
 }
 
-/* =================================
-   SLEEP
-================================= */
-
 .sleep .bubble-logo {
-
-  animation:
-    sleepRobot 4s ease-in-out infinite;
-
+  animation: sleepRobot 4s ease-in-out infinite;
   opacity: .72;
-
 }
 
 @keyframes sleepRobot {
-
-  0%,100% {
-    transform:
-      translateY(0)
-      rotate(0deg);
-  }
-
-  50% {
-    transform:
-      translateY(4px)
-      rotate(-2deg);
-  }
-
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(4px) rotate(-2deg); }
 }
 
-/* =================================
-   CLICK REACTION
-================================= */
-
 .clickReaction {
-
-  animation:
-    clickBubble .45s ease;
-
+  animation: clickBubble .45s ease;
 }
 
 @keyframes clickBubble {
-
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.25);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
 }
 
-/* =================================
-   STATUS
-================================= */
-
 .status-indicator {
-
   position: absolute;
-
   right: 3px;
   bottom: 3px;
-
   width: 12px;
   height: 12px;
-
   border-radius: 50%;
-
   background: #00ff88;
-
   border: 2px solid white;
-
-  box-shadow:
-    0 0 8px #00ff88,
-    0 0 15px rgba(0,255,136,.6);
-
+  box-shadow: 0 0 8px #00ff88, 0 0 15px rgba(0,255,136,.6);
   pointer-events: none;
-
 }
 
 .status-indicator.frozen {
-
   background: #ff4040;
-
-  box-shadow:
-    0 0 8px #ff4040,
-    0 0 15px rgba(255,64,64,.7);
-
+  box-shadow: 0 0 8px #ff4040, 0 0 15px rgba(255,64,64,.7);
 }
 
-/* =================================
-   MESSAGE
-================================= */
-
 #aiMessage {
-
   position: absolute;
-
   left: 78px;
   top: 5px;
-
   width: 245px;
-
   padding: 11px 14px;
-
   border-radius: 16px;
-
-  background:
-    rgba(8,12,25,.96);
-
-  border:
-    1px solid rgba(0,220,255,.65);
-
+  background: rgba(8,12,25,.96);
+  border: 1px solid rgba(0,220,255,.65);
   color: white;
-
-  font-family:
-    Arial,
-    sans-serif;
-
+  font-family: Arial, sans-serif;
   font-size: 13px;
-
   line-height: 1.4;
-
-  box-shadow:
-    0 0 12px rgba(0,220,255,.25),
-    0 0 30px rgba(0,80,255,.18);
-
+  box-shadow: 0 0 12px rgba(0,220,255,.25), 0 0 30px rgba(0,80,255,.18);
   opacity: 0;
-
-  transform:
-    translateX(-15px)
-    scale(.9);
-
-  transition:
-    all .35s ease;
-
+  transform: translateX(-15px) scale(.9);
+  transition: all .35s ease;
   pointer-events: none;
-
   z-index: 1000;
-
 }
 
 #aiMessage.show {
-
   opacity: 1;
-
-  transform:
-    translateX(0)
-    scale(1);
-
+  transform: translateX(0) scale(1);
 }
 
-/* =================================
-   SMALL DOTS
-================================= */
-
 .thinkingDots {
-
   display: inline-block;
-
   margin-left: 4px;
-
 }
 
 .thinkingDots span {
-
   display: inline-block;
-
   width: 4px;
   height: 4px;
-
   margin: 0 2px;
-
   border-radius: 50%;
-
   background: #00d9ff;
-
-  animation:
-    dotBounce 1s infinite;
-
+  animation: dotBounce 1s infinite;
 }
 
-.thinkingDots span:nth-child(2) {
-  animation-delay: .15s;
-}
-
-.thinkingDots span:nth-child(3) {
-  animation-delay: .3s;
-}
+.thinkingDots span:nth-child(2) { animation-delay: .15s; }
+.thinkingDots span:nth-child(3) { animation-delay: .3s; }
 
 @keyframes dotBounce {
-
-  0%,100% {
-    transform: translateY(0);
-    opacity: .4;
-  }
-
-  50% {
-    transform: translateY(-4px);
-    opacity: 1;
-  }
-
+  0%,100% { transform: translateY(0); opacity: .4; }
+  50% { transform: translateY(-4px); opacity: 1; }
 }
 
 </style>
@@ -512,530 +204,199 @@ body {
 
 <body>
 
-<div
-  class="bubble idle"
-  id="bubble"
->
-
-  <img
-    src="logo.png"
-    class="bubble-logo"
-    draggable="false"
-  >
-
-  <div
-    class="status-indicator"
-    id="statusIndicator"
-  ></div>
-
+<div class="bubble idle" id="bubble">
+  <img src="logo.png" class="bubble-logo" draggable="false">
+  <div class="status-indicator" id="statusIndicator"></div>
 </div>
 
 <div id="aiMessage"></div>
 
 <script>
 
-const { ipcRenderer } =
-  require("electron");
+const { ipcRenderer } = require("electron");
 
-const bubble =
-  document.getElementById("bubble");
+const bubble = document.getElementById("bubble");
+const indicator = document.getElementById("statusIndicator");
+const aiMessage = document.getElementById("aiMessage");
 
-const indicator =
-  document.getElementById(
-    "statusIndicator"
-  );
-
-const aiMessage =
-  document.getElementById(
-    "aiMessage"
-  );
-
-
-/* =================================
-   STATE
-================================= */
-
-let currentMode =
-  "idle";
-
-let lastActivity =
-  Date.now();
-
-
-/* =================================
-   MODES
-================================= */
+let currentMode = "idle";
+let lastActivity = Date.now();
 
 function setMode(mode) {
-
-  bubble.classList.remove(
-    "idle",
-    "thinking",
-    "working",
-    "happy",
-    "motivation",
-    "sleep"
-  );
-
+  bubble.classList.remove("idle", "thinking", "working", "happy", "motivation", "sleep");
   bubble.classList.add(mode);
-
   currentMode = mode;
-
 }
-
-
-/* =================================
-   ACTIVITY
-================================= */
 
 function activity() {
-
-  lastActivity =
-    Date.now();
-
-  if (
-    currentMode === "sleep"
-  ) {
-
-    setMode("idle");
-
-  }
-
+  lastActivity = Date.now();
+  if (currentMode === "sleep") setMode("idle");
 }
 
-
-/* =================================
-   OPEN CHAT
-================================= */
-
-function openChat() {
-
-  activity();
-
-  bubble.classList.add(
-    "clickReaction"
-  );
-
-  setTimeout(() => {
-
-    bubble.classList.remove(
-      "clickReaction"
-    );
-
-  }, 450);
-
-  setMode("happy");
-
-  setTimeout(() => {
-
-    setMode("idle");
-
-  }, 1800);
-
-  ipcRenderer.send(
-    "open-chat"
-  );
-
+function showMessage(message, duration = 6000) {
+  aiMessage.innerHTML = message;
+  aiMessage.classList.add("show");
+  setTimeout(() => aiMessage.classList.remove("show"), duration);
 }
-
-bubble.addEventListener(
-  "click",
-  openChat
-);
-
-
-/* =================================
-   FREEZE
-================================= */
-
-ipcRenderer.on(
-  "freeze-status",
-  (event, frozen) => {
-
-    if (frozen) {
-
-      indicator.classList.add(
-        "frozen"
-      );
-
-      setMode("sleep");
-
-    } else {
-
-      indicator.classList.remove(
-        "frozen"
-      );
-
-      setMode("idle");
-
-    }
-
-  }
-);
-
-
-/* =================================
-   AI MODE FROM MAIN.JS
-================================= */
-
-ipcRenderer.on(
-  "ai-mode",
-  (event, mode) => {
-
-    if (
-      [
-        "idle",
-        "thinking",
-        "working",
-        "happy",
-        "motivation",
-        "sleep"
-      ].includes(mode)
-    ) {
-
-      setMode(mode);
-
-    }
-
-  }
-);
-
-
-/* =================================
-   SHOW MESSAGE
-================================= */
-
-function showMessage(
-  message,
-  duration = 6000
-) {
-
-  aiMessage.innerHTML =
-    message;
-
-  aiMessage.classList.add(
-    "show"
-  );
-
-  setTimeout(() => {
-
-    aiMessage.classList.remove(
-      "show"
-    );
-
-  }, duration);
-
-}
-
-
-/* =================================
-   MOTIVATION
-================================= */
-
-const motivationMessages = [
-
-  "🔥 चल Sujay, अजून थोडं काम करूया!",
-  "💪 आजचं काम उद्यावर ढकलू नको.",
-  "⚡ फक्त सुरुवात कर... momentum आपोआप येईल.",
-  "🎯 एक काम पूर्ण कर. मग पुढचं!",
-  "🚀 छोटा progress सुद्धा progress आहे.",
-  "🎬 Creative काम थांबवू नको — तुझा पुढचा masterpiece तयार होतोय.",
-  "😎 Focus ON. Let's create!",
-  "🏆 आजचा effort उद्याचा result बनतो.",
-  "❤️ Consistency talent पेक्षा जास्त जिंकते.",
-  "🔥 VIDOWELDERS — KEEP CREATING!"
-];
-
-let motivationIndex =
-  0;
-
-
-function showMotivation() {
-
-  const message =
-    motivationMessages[
-      motivationIndex %
-      motivationMessages.length
-    ];
-
-  motivationIndex++;
-
-  setMode(
-    "motivation"
-  );
-
-  showMessage(
-    message,
-    6500
-  );
-
-  ipcRenderer.send(
-    "motivation-shown",
-    message
-  );
-
-  setTimeout(() => {
-
-    setMode("idle");
-
-  }, 6500);
-
-}
-
-
-/* =================================
-   IDLE CHECK
-================================= */
-
-setInterval(
-  () => {
-
-    const inactive =
-      Date.now() -
-      lastActivity;
-
-    if (
-      inactive >
-      15 * 60 * 1000
-    ) {
-
-      if (
-        currentMode !==
-        "motivation"
-      ) {
-
-        setMode(
-          "sleep"
-        );
-
-      }
-
-    }
-
-  },
-  30000
-);
-
-
-/* =================================
-   RANDOM THINKING
-================================= */
-
-setInterval(
-  () => {
-
-    if (
-      currentMode !== "idle"
-    )
-      return;
-
-    setMode(
-      "thinking"
-    );
-
-    showMessage(
-      "🧠 विचार करतोय<span class='thinkingDots'><span></span><span></span><span></span></span>",
-      2200
-    );
-
-    setTimeout(
-      () => {
-
-        if (
-          currentMode ===
-          "thinking"
-        ) {
-
-          setMode(
-            "idle"
-          );
-
-        }
-
-      },
-      2200
-    );
-
-  },
-  45000
-);
-
-
-/* =================================
-   RANDOM BLINK
-================================= */
-
-setInterval(
-  () => {
-
-    if (
-      currentMode === "sleep"
-    )
-      return;
-
-    const logo =
-      document.querySelector(
-        ".bubble-logo"
-      );
-
-    if (!logo)
-      return;
-
-    logo.style.opacity =
-      "0.15";
-
-    setTimeout(
-      () => {
-
-        logo.style.opacity =
-          "1";
-
-      },
-      120
-    );
-
-  },
-  6500
-);
-
-
-/* =================================
-   EXTERNAL MOTIVATION MESSAGE
-================================= */
-
-ipcRenderer.on(
-  "motivation-message",
-  (event, message) => {
-
-    setMode(
-      "motivation"
-    );
-
-    showMessage(
-      "🔥 " + message,
-      6500
-    );
-
-    setTimeout(
-      () => {
-
-        setMode(
-          "idle"
-        );
-
-      },
-      6500
-    );
-
-  }
-);
-
-
-/* =================================
-   RIGHT CLICK
-================================= */
-
-document.addEventListener(
-  "contextmenu",
-  e => e.preventDefault()
-);
-
 
 // ======================================
-// NEW DRAG SYSTEM (Pointer Events)
+// DOUBLE CLICK = OPEN CHATGPT
+// ======================================
+
+bubble.addEventListener("dblclick", () => {
+  activity();
+  
+  bubble.classList.add("clickReaction");
+  setTimeout(() => bubble.classList.remove("clickReaction"), 450);
+  
+  setMode("happy");
+  setTimeout(() => setMode("idle"), 1800);
+  
+  ipcRenderer.send("open-chat");
+});
+
+// ======================================
+// SINGLE CLICK = NOTHING
+// ======================================
+
+bubble.addEventListener("click", (e) => {
+  e.stopPropagation();
+  // à¤•à¤¾à¤¹à¥€à¤š à¤¹à¥‹à¤¤ à¤¨à¤¾à¤¹à¥€
+});
+
+// ======================================
+// FREEZE STATUS
+// ======================================
+
+ipcRenderer.on("freeze-status", (event, frozen) => {
+  if (frozen) {
+    indicator.classList.add("frozen");
+    setMode("sleep");
+  } else {
+    indicator.classList.remove("frozen");
+    setMode("idle");
+  }
+});
+
+// ======================================
+// AI MODE FROM MAIN.JS
+// ======================================
+
+ipcRenderer.on("ai-mode", (event, mode) => {
+  if (["idle", "thinking", "working", "happy", "motivation", "sleep"].includes(mode)) {
+    setMode(mode);
+  }
+});
+
+// ======================================
+// MOTIVATION MESSAGES
+// ======================================
+
+const motivationMessages = [
+  "ðŸ”¥ à¤šà¤² Sujay, à¤…à¤œà¥‚à¤¨ à¤¥à¥‹à¤¡à¤‚ à¤•à¤¾à¤® à¤•à¤°à¥‚à¤¯à¤¾!",
+  "ðŸ’ª à¤†à¤œà¤šà¤‚ à¤•à¤¾à¤® à¤‰à¤¦à¥à¤¯à¤¾à¤µà¤° à¤¢à¤•à¤²à¥‚ à¤¨à¤•à¥‹.",
+  "âš¡ à¤«à¤•à¥à¤¤ à¤¸à¥à¤°à¥à¤µà¤¾à¤¤ à¤•à¤°... momentum à¤†à¤ªà¥‹à¤†à¤ª à¤¯à¥‡à¤ˆà¤².",
+  "ðŸŽ¯ à¤à¤• à¤•à¤¾à¤® à¤ªà¥‚à¤°à¥à¤£ à¤•à¤°. à¤®à¤— à¤ªà¥à¤¢à¤šà¤‚!",
+  "ðŸš€ à¤›à¥‹à¤Ÿà¤¾ progress à¤¸à¥à¤¦à¥à¤§à¤¾ progress à¤†à¤¹à¥‡.",
+  "ðŸŽ¬ Creative à¤•à¤¾à¤® à¤¥à¤¾à¤‚à¤¬à¤µà¥‚ à¤¨à¤•à¥‹ â€” à¤¤à¥à¤à¤¾ à¤ªà¥à¤¢à¤šà¤¾ masterpiece à¤¤à¤¯à¤¾à¤° à¤¹à¥‹à¤¤à¥‹à¤¯.",
+  "ðŸ˜Ž Focus ON. Let's create!",
+  "ðŸ† à¤†à¤œà¤šà¤¾ effort à¤‰à¤¦à¥à¤¯à¤¾à¤šà¤¾ result à¤¬à¤¨à¤¤à¥‹.",
+  "â¤ï¸ Consistency talent à¤ªà¥‡à¤•à¥à¤·à¤¾ à¤œà¤¾à¤¸à¥à¤¤ à¤œà¤¿à¤‚à¤•à¤¤à¥‡.",
+  "ðŸ”¥ VIDOWELDERS â€” KEEP CREATING!"
+];
+
+let motivationIndex = 0;
+
+function showMotivation() {
+  const message = motivationMessages[motivationIndex % motivationMessages.length];
+  motivationIndex++;
+  setMode("motivation");
+  showMessage(message, 6500);
+  setTimeout(() => setMode("idle"), 6500);
+}
+
+// ======================================
+// IDLE CHECK
+// ======================================
+
+setInterval(() => {
+  const inactive = Date.now() - lastActivity;
+  if (inactive > 15 * 60 * 1000 && currentMode !== "motivation") {
+    setMode("sleep");
+  }
+}, 30000);
+
+// ======================================
+// RANDOM THINKING
+// ======================================
+
+setInterval(() => {
+  if (currentMode !== "idle") return;
+  setMode("thinking");
+  showMessage("ðŸ§  à¤µà¤¿à¤šà¤¾à¤° à¤•à¤°à¤¤à¥‹à¤¯<span class='thinkingDots'><span></span><span></span><span></span></span>", 2200);
+  setTimeout(() => { if (currentMode === "thinking") setMode("idle"); }, 2200);
+}, 45000);
+
+// ======================================
+// RANDOM BLINK
+// ======================================
+
+setInterval(() => {
+  if (currentMode === "sleep") return;
+  const logo = document.querySelector(".bubble-logo");
+  if (!logo) return;
+  logo.style.opacity = "0.15";
+  setTimeout(() => { logo.style.opacity = "1"; }, 120);
+}, 6500);
+
+// ======================================
+// EXTERNAL MOTIVATION
+// ======================================
+
+ipcRenderer.on("motivation-message", (event, message) => {
+  setMode("motivation");
+  showMessage("ðŸ”¥ " + message, 6500);
+  setTimeout(() => setMode("idle"), 6500);
+});
+
+// ======================================
+// RIGHT CLICK DISABLE
+// ======================================
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+
+// ======================================
+// DRAG SYSTEM (Pointer Events)
 // ======================================
 
 let dragging = false;
 let moved = false;
 
+bubble.addEventListener("pointerdown", (e) => {
+  if (e.button !== 0) return;
+  dragging = true;
+  moved = false;
+  bubble.setPointerCapture(e.pointerId);
+  ipcRenderer.send("drag-start");
+});
 
-// ======================================
-// POINTER DOWN
-// ======================================
+bubble.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  moved = true;
+  ipcRenderer.send("drag-move");
+});
 
-bubble.addEventListener(
-  "pointerdown",
-  (e) => {
-
-    if (e.button !== 0)
-      return;
-
-    dragging = true;
-    moved = false;
-
-    bubble.setPointerCapture(
-      e.pointerId
-    );
-
-    ipcRenderer.send(
-      "drag-start"
-    );
-
+bubble.addEventListener("pointerup", (e) => {
+  if (!dragging) return;
+  dragging = false;
+  try { bubble.releasePointerCapture(e.pointerId); } catch (err) {}
+  if (moved) {
+    ipcRenderer.send("drag-end");
   }
-);
-
-
-// ======================================
-// POINTER MOVE
-// ======================================
-
-bubble.addEventListener(
-  "pointermove",
-  (e) => {
-
-    if (!dragging)
-      return;
-
-    moved = true;
-
-    ipcRenderer.send(
-      "drag-move"
-    );
-
-  }
-);
-
-
-// ======================================
-// POINTER UP
-// ======================================
-
-bubble.addEventListener(
-  "pointerup",
-  (e) => {
-
-    if (!dragging)
-      return;
-
-    dragging = false;
-
-    try {
-
-      bubble.releasePointerCapture(
-        e.pointerId
-      );
-
-    } catch (err) {}
-
-
-    if (moved) {
-
-      ipcRenderer.send(
-        "drag-end"
-      );
-
-    } else {
-
-      ipcRenderer.send(
-        "bubble-click"
-      );
-
-    }
-
-  }
-);
+});
 
 </script>
 
 </body>
 </html>
+

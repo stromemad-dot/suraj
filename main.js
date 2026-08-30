@@ -1,4 +1,4 @@
-const {
+﻿const {
   app,
   BrowserWindow,
   ipcMain,
@@ -8,7 +8,6 @@ const {
 
 let bubble = null;
 let chat = null;
-
 let frozen = false;
 let timer = null;
 
@@ -17,28 +16,27 @@ let y = 200;
 
 let direction = 0;
 
-let dragging = false;
-let dragOffsetX = 0;
-let dragOffsetY = 0;
-
-const SPEED = 3;
-const INTERVAL = 35;
 const SIZE = 70;
 
-
+// ===== FINAL CLEAN BOUNDARY =====
 // ======================================
 // CREATE BUBBLE
 // ======================================
 
 function createBubble() {
 
-  const display = screen.getPrimaryDisplay();
-  const bounds = display.workArea;
+  const display =
+    screen.getPrimaryDisplay();
+
+  const bounds =
+    display.workArea;
 
   x = bounds.x + 300;
   y = bounds.y + 200;
 
+
   bubble = new BrowserWindow({
+
     width: SIZE,
     height: SIZE,
 
@@ -53,8 +51,10 @@ function createBubble() {
     resizable: false,
     movable: false,
 
+    // Taskbar Ã Â¤Â®Ã Â¤Â§Ã Â¥ÂÃ Â¤Â¯Ã Â¥â€¡ Ã Â¤Â¦Ã Â¤Â¿Ã Â¤Â¸Ã Â¥â€¡Ã Â¤Â²
     skipTaskbar: false,
 
+    // Ã Â¤Â¤Ã Â¥ÂÃ Â¤ÂÃ Â¤Â¾ logo
     icon: "logo.png",
 
     hasShadow: false,
@@ -63,138 +63,79 @@ function createBubble() {
       nodeIntegration: true,
       contextIsolation: false
     }
+
   });
 
-  bubble.loadFile("bubble.html");
 
-  bubble.setAlwaysOnTop(true, "floating");
+  bubble.loadFile('bubble.html');
+
+  bubble.setAlwaysOnTop(
+    true,
+    "floating"
+  );
+
 
   startMovement();
+
 }
 
 
 // ======================================
-// AUTOMATIC MOVEMENT
+// BUBBLE MOVEMENT
 // ======================================
 
+// ======================================
+// BUBBLE MOVEMENT - CLEAN BOUNDARY
 function startMovement() {
-
-  if (timer) {
-    clearInterval(timer);
-  }
+  if (timer) clearInterval(timer);
 
   timer = setInterval(() => {
+    if (frozen || !bubble || bubble.isDestroyed()) return;
 
-    if (
-      frozen ||
-      dragging ||
-      !bubble ||
-      bubble.isDestroyed()
-    ) {
-      return;
-    }
+    const w = screen.getPrimaryDisplay().workArea;
+    const margin = 10;
 
-    const display =
-      screen.getDisplayNearestPoint({
-        x: Math.round(x),
-        y: Math.round(y)
-      });
-
-    const bounds = display.workArea;
-
-    const minX = bounds.x;
-    const minY = bounds.y;
-
-    const maxX =
-      bounds.x +
-      bounds.width -
-      SIZE;
-
-    const maxY =
-      bounds.y +
-      bounds.height -
-      SIZE;
-
+    const left = w.x + margin;
+    const top = w.y + margin;
+    const right = w.x + w.width - SIZE - margin;
+    const bottom = w.y + w.height - SIZE - margin;
 
     if (direction === 0) {
-
-      x += SPEED;
-
-      if (x >= maxX) {
-        x = maxX;
-        direction = 1;
-      }
-
+      x += 3;
+      if (x >= right) { x = right; direction = 1; }
+    } else if (direction === 1) {
+      y += 3;
+      if (y >= bottom) { y = bottom; direction = 2; }
+    } else if (direction === 2) {
+      x -= 3;
+      if (x <= left) { x = left; direction = 3; }
+    } else {
+      y -= 3;
+      if (y <= top) { y = top; direction = 0; }
     }
 
-    else if (direction === 1) {
+    x = Math.max(left, Math.min(x, right));
+    y = Math.max(top, Math.min(y, bottom));
 
-      y += SPEED;
-
-      if (y >= maxY) {
-        y = maxY;
-        direction = 2;
-      }
-
-    }
-
-    else if (direction === 2) {
-
-      x -= SPEED;
-
-      if (x <= minX) {
-        x = minX;
-        direction = 3;
-      }
-
-    }
-
-    else if (direction === 3) {
-
-      y -= SPEED;
-
-      if (y <= minY) {
-        y = minY;
-        direction = 0;
-      }
-
-    }
-
-
-    // Never allow bubble outside screen
-
-    x = Math.max(
-      minX,
-      Math.min(x, maxX)
-    );
-
-    y = Math.max(
-      minY,
-      Math.min(y, maxY)
-    );
-
-
-    bubble.setPosition(
-      Math.round(x),
-      Math.round(y)
-    );
-
-  }, INTERVAL);
+    bubble.setPosition(Math.round(x), Math.round(y));
+  }, 35);
 }
 
-
-// ======================================
 // OPEN CHATGPT
 // ======================================
 
 function openChat() {
 
-  if (chat && !chat.isDestroyed()) {
+  if (
+    chat &&
+    !chat.isDestroyed()
+  ) {
 
     chat.show();
     chat.focus();
 
     return;
+
   }
 
 
@@ -204,6 +145,7 @@ function openChat() {
     height: 700,
 
     frame: true,
+
     resizable: true,
 
     alwaysOnTop: true,
@@ -219,15 +161,22 @@ function openChat() {
     "https://chatgpt.com/"
   );
 
+
   chat.setAlwaysOnTop(
     true,
     "floating"
   );
 
 
-  chat.on("closed", () => {
-    chat = null;
-  });
+  chat.on(
+    "closed",
+    () => {
+
+      chat = null;
+
+    }
+  );
+
 }
 
 
@@ -237,11 +186,15 @@ function openChat() {
 
 app.whenReady().then(() => {
 
+  // ====================================
+  // PASSWORD FIRST
+  // ====================================
+
   createBubble();
 
 
   // ====================================
-  // CTRL + K
+  // CTRL + L = FREEZE / FREE
   // ====================================
 
   globalShortcut.register(
@@ -249,6 +202,7 @@ app.whenReady().then(() => {
     () => {
 
       frozen = !frozen;
+
 
       if (
         bubble &&
@@ -259,6 +213,7 @@ app.whenReady().then(() => {
           "freeze-status",
           frozen
         );
+
       }
 
 
@@ -273,7 +228,7 @@ app.whenReady().then(() => {
 
 
   // ====================================
-  // OPEN CHAT
+  // CHATGPT
   // ====================================
 
   ipcMain.on(
@@ -283,200 +238,39 @@ app.whenReady().then(() => {
 
 
   // ====================================
-  // DRAG START
+  // DRAG / THROW BUBBLE
   // ====================================
 
   ipcMain.on(
-    "drag-start",
-    () => {
+    "drag-bubble",
+    (event, data) => {
 
       if (
         !bubble ||
         bubble.isDestroyed()
       ) {
+
         return;
+
       }
 
 
-      const [bx, by] =
-        bubble.getPosition();
-
-      const cursor =
-        screen.getCursorScreenPoint();
-
-
-      dragOffsetX =
-        cursor.x - bx;
-
-      dragOffsetY =
-        cursor.y - by;
-
-
-      dragging = true;
-
-      // Stop automatic movement while holding
-      frozen = true;
-
-    }
-  );
-
-
-  // ====================================
-  // DRAG MOVE
-  // ====================================
-
-  ipcMain.on(
-    "drag-move",
-    () => {
-
-      if (
-        !dragging ||
-        !bubble ||
-        bubble.isDestroyed()
-      ) {
-        return;
-      }
-
-
-      const cursor =
-        screen.getCursorScreenPoint();
-
-
-      const display =
-        screen.getDisplayNearestPoint(
-          cursor
-        );
-
-
-      const bounds =
-        display.workArea;
-
-
-      const minX = bounds.x;
-      const minY = bounds.y;
-
-
-      const maxX =
-        bounds.x +
-        bounds.width -
-        SIZE;
-
-
-      const maxY =
-        bounds.y +
-        bounds.height -
-        SIZE;
-
-
-      x =
-        cursor.x -
-        dragOffsetX;
-
-
-      y =
-        cursor.y -
-        dragOffsetY;
-
-
-      // Keep bubble inside screen
-
-      x = Math.max(
-        minX,
-        Math.min(x, maxX)
-      );
-
-      y = Math.max(
-        minY,
-        Math.min(y, maxY)
-      );
-
-
-      bubble.setPosition(
-        Math.round(x),
-        Math.round(y)
-      );
-
-    }
-  );
-
-
-  // ====================================
-  // DRAG END
-  // ====================================
-
-  ipcMain.on(
-    "drag-end",
-    () => {
-
-      if (
-        !bubble ||
-        bubble.isDestroyed()
-      ) {
-        return;
-      }
-
-
-      dragging = false;
-
-
-      const [bx, by] =
-        bubble.getPosition();
-
-
-      x = bx;
-      y = by;
-
-
-      // Remains stopped after drop
+      // Drag Ã Â¤â€¢Ã Â¥â€¡Ã Â¤Â²Ã Â¥ÂÃ Â¤Â¯Ã Â¤Â¾Ã Â¤ÂµÃ Â¤Â° Ã Â¤Â¤Ã Â¤Â¿Ã Â¤Â¥Ã Â¥â€¡ Ã Â¤Â¥Ã Â¤Â¾Ã Â¤â€šÃ Â¤Â¬Ã Â¥â€¡Ã Â¤Â²
       frozen = true;
 
 
-      console.log(
-        "Bubble dropped at:",
-        x,
-        y
-      );
-
-    }
-  );
+      const pos = clampBubblePosition(data.x, data.y);
+      x = pos.x;
+      y = pos.y;
 
 
-  // ====================================
-  // SIMPLE CLICK = FREEZE
-  // ====================================
+      
 
-  ipcMain.on(
-    "bubble-click",
-    () => {
+    const safe = clampBubblePosition(x, y);
+    x = safe.x;
+    y = safe.y;
 
-      if (
-        !bubble ||
-        bubble.isDestroyed()
-      ) {
-        return;
-      }
-
-
-      frozen = true;
-
-
-      const [bx, by] =
-        bubble.getPosition();
-
-
-      x = bx;
-      y = by;
-
-
-      bubble.webContents.send(
-        "freeze-status",
-        true
-      );
-
-
-      console.log(
-        "Bubble CLICKED - FROZEN"
-      );
+    setSafeBubblePosition(x, y);
 
     }
   );
@@ -497,6 +291,7 @@ app.on(
       clearInterval(timer);
 
       timer = null;
+
     }
 
 
@@ -506,6 +301,10 @@ app.on(
 );
 
 
+// ======================================
+// WINDOW ALL CLOSED
+// ======================================
+
 app.on(
   "window-all-closed",
   () => {
@@ -513,8 +312,51 @@ app.on(
     if (
       process.platform !== "darwin"
     ) {
+
       app.quit();
+
     }
 
   }
 );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
